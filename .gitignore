@@ -12,3 +12,7 @@ dist/
 
 # Environment Files
 .env
+
+# Environment Files
+.terraform/
+terraform.tfstate*

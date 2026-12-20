@@ -12,7 +12,11 @@ dist/
 
 # Environment Files
 .env
+credentials/
 
 # Environment Files
 .terraform/
 terraform.tfstate*
+
+snowflake
+credentials/

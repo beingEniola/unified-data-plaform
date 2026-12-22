@@ -15,8 +15,9 @@ dist/
 credentials/
 
 # Environment Files
-.terraform/
+.terraform*
 terraform.tfstate*
+*.tfvars
 
 snowflake
 credentials/

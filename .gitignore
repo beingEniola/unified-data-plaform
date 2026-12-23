@@ -18,7 +18,4 @@ credentials/
 .terraform*
 terraform.tfstate*
 *.tfvars
-
-snowflake
 credentials/
-airflow/*

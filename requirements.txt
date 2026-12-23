@@ -4,6 +4,7 @@ gspread==6.2.1
 boto3==1.40.70
 psycopg2==2.9.9
 python-dotenv==1.2.1
-apache-airflow-providers-standard==1.12.0
-apache-airflow-providers-amazon==9.18.0
-apache-airflow-providers-snowflake==6.1.1
+#apache-airflow-providers-standard==1.12.0
+#apache-airflow-providers-amazon==9.18.0
+apache-airflow-providers-snowflake==6.16.1
+dbt-snowflake==1.12.1

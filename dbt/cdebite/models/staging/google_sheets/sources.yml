@@ -1,0 +1,18 @@
+
+sources:
+  - name: google_sheets
+    database: cdebite_database 
+    schema: bronze_schema  
+
+    tables:
+      - name: courier_shifts_incentives
+        Description:
+
+      - name: marketing_campaigns_promos
+        Description: 
+
+      - name: restaurant_commission_contracts
+        Description:
+
+      - name: support_refunds_disputes
+        Description:

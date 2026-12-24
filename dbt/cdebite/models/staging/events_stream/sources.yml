@@ -1,0 +1,12 @@
+
+sources:
+  - name: events_stream
+    database: cdebite_database 
+    schema: bronze_schema  
+
+    tables:
+      - name: app_events
+        Description:
+
+      - name: driver_gps_pings
+        Description: 

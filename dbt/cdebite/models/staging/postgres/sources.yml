@@ -1,0 +1,30 @@
+
+sources:
+  - name: posgres
+    database: cdebite_database 
+    schema: bronze_schema
+
+    tables:
+      - name: users
+        Description:
+
+      - name: restaurants
+        Description: 
+
+      - name: orders
+        Description:
+
+      - name: couriers
+        Description:
+
+      - name: orders
+        Description:
+
+      - name: order_items
+        Description:
+
+      - name: payments
+        Description:
+
+      
+

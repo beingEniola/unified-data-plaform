@@ -32,5 +32,12 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   cdebite:
     # Config indicated by + and applies to all files under models/example/
-    example:
+    staging:
       +materialized: view
+      +schema: silver_schema
+    intermediate:
+      +materialized: view
+      +schema: intermediate_schema
+    marts:
+      +materialized: view
+      +schema: gold_schema

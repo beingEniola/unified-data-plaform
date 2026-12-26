@@ -1,0 +1,35 @@
+
+version: 2
+
+models: 
+  - name: stg_couriers
+    description: >
+      Cleaned and standardized courier records from the
+      PostgreSQL couriers table, stored in the silver layer.
+
+    columns:
+      - name: courier_id
+        description: Unique identifier for each courier.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_name
+        description: Full name of the courier.
+        data_tests:
+          - not_null
+
+      - name: phone_number
+        description: Courier's contact phone number.
+
+      - name: city
+        description: City where the courier operates.
+
+      - name: vehicle_type
+        description: Type of vehicle used by the courier.
+
+      - name: created_at
+        description: Timestamp when the courier record was created.
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.

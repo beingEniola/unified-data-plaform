@@ -1,0 +1,55 @@
+
+version: 2
+
+models:
+  - name: stg_driver_gps_pings
+    description: >
+      Cleaned and standardized courier GPS telemetry records
+      used to track courier locations and delivery movements.
+
+    columns:
+      - name: ping_id
+        description: Unique identifier for each GPS ping.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: courier_id
+        description: Identifier of the courier associated with the GPS ping.
+        data_tests:
+          - not_null
+
+      - name: order_id
+        description: Identifier of the associated delivery order.
+
+      - name: ping_timestamp
+        description: Timestamp when the GPS ping was generated.
+        data_tests:
+          - not_null
+
+      - name: received_at
+        description: Timestamp when the GPS ping was received by the platform.
+
+      - name: latitude
+        description: Geographic latitude of the courier.
+
+      - name: longitude
+        description: Geographic longitude of the courier.
+
+      - name: speed_kmh
+        description: Courier speed in kilometers per hour.
+
+      - name: heading_deg
+        description: Direction of courier movement in degrees.
+
+      - name: accuracy_m
+        description: Estimated GPS location accuracy in meters.
+
+      - name: courier_status
+        description: Operational status of the courier at the time of the ping.
+
+      - name: battery_pct
+        description: Courier device battery percentage.
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.

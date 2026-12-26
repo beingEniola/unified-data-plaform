@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_courier_shifts_incentives
+    description: >
+      Cleaned and standardized courier shift schedules
+      and incentive information sourced from spreadsheets.
+
+    columns:
+      - name: shift_id
+        description: Unique identifier for each courier shift.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: courier_id
+        description: Identifier of the courier assigned to the shift.
+        data_tests:
+          - not_null
+
+      - name: city
+        description: City where the courier shift takes place.
+
+      - name: vehicle_type
+        description: Type of vehicle used during the shift.
+
+      - name: shift_start_ts
+        description: Timestamp when the courier shift begins.
+        data_tests:
+          - not_null
+
+      - name: shift_end_ts
+        description: Timestamp when the courier shift ends.
+        data_tests:
+          - not_null
+
+      - name: base_hourly_rate
+        description: Base hourly compensation rate for the courier.
+
+      - name: peak_bonus_per_order
+        description: Additional bonus paid per order during peak periods.
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.

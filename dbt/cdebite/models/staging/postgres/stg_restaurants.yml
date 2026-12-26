@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: stg_restaurants
+    description: >
+      Cleaned and standardized restaurant records from the
+      PostgreSQL restaurants table, stored in the silver layer.
+
+    columns:
+      - name: restaurant_id
+        description: Unique identifier for each restaurant.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: restaurant_name
+        description: Name of the restaurant.
+        data_tests:
+          - not_null
+
+      - name: cuisine_type
+        description: Restaurant cuisine category.
+
+      - name: city
+        description: City where the restaurant operates.
+        data_tests:
+          - not_null
+
+      - name: street_address
+        description: Physical street address of the restaurant.
+
+      - name: latitude
+        description: Geographic latitude of the restaurant.
+
+      - name: longitude
+        description: Geographic longitude of the restaurant.
+
+      - name: avg_prep_time_mins
+        description: Average food preparation time in minutes.
+
+      - name: is_active
+        description: Indicates whether the restaurant is currently active.
+
+      - name: created_at
+        description: Timestamp when the restaurant record was created.
+
+      - name: updated_at
+        description: Timestamp when the restaurant record was last updated.
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.

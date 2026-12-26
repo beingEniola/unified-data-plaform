@@ -1,0 +1,48 @@
+
+version: 2
+
+models:
+  - name: stg_payments
+    description: >
+      Cleaned and standardized payment transaction records
+      from the PostgreSQL payments table, stored in the silver layer.
+
+    columns:
+      - name: payment_id
+        description: Unique identifier for each payment transaction.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order associated with the payment.
+        data_tests:
+          - not_null
+
+      - name: payment_method
+        description: Payment method used by the customer.
+
+      - name: payment_status
+        description: Current status of the payment.
+        data_tests:
+          - not_null
+
+      - name: amount
+        description: Amount processed in the payment transaction.
+
+      - name: currency
+        description: Currency used for the payment.
+
+      - name: provider_txn_ref
+        description: External payment provider transaction reference.
+
+      - name: attempt_number
+        description: Sequential payment attempt number.
+
+      - name: created_at
+        description: Timestamp when the payment record was created.
+
+      - name: updated_at
+        description: Timestamp when the payment record was last updated.
+
+

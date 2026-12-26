@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: stg_app_events
+    description: >
+      Cleaned and standardized application event records
+      used to track customer activity and application behavior.
+
+    columns:
+      - name: event_id
+        description: Unique identifier for each application event.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: session_id
+        description: Identifier of the application session.
+
+      - name: user_id
+        description: Identifier of the user associated with the event.
+
+      - name: order_id
+        description: Identifier of the related order, when applicable.
+
+      - name: restaurant_id
+        description: Identifier of the related restaurant, when applicable.
+
+      - name: event_name
+        description: Name of the application event.
+        data_tests:
+          - not_null
+
+      - name: event_timestamp
+        description: Timestamp when the event occurred.
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        description: Timestamp when the event was ingested into the data platform.
+
+      - name: promo_code
+        description: Promotional code associated with the event.
+
+      - name: device_platform
+        description: Platform used by the customer, such as iOS or Android.
+
+      - name: app_version
+        description: Version of the application generating the event.
+
+      - name: city
+        description: City associated with the event.
+
+      - name: event_properties
+        description: Semi-structured JSON properties containing additional event information.
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.

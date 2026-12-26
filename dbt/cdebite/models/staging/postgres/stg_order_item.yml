@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: >
+      Cleaned and standardized individual order item records
+      from the PostgreSQL order_items table, stored in the silver layer.
+
+    columns:
+      - name: order_item_id
+        description: Unique identifier for each order item.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order associated with the item.
+        data_tests:
+          - not_null
+
+      - name: item_name
+        description: Name of the ordered food item.
+        data_tests:
+          - not_null
+
+      - name: item_category
+        description: Category of the ordered food item.
+
+      - name: quantity
+        description: Number of units ordered.
+
+      - name: unit_price
+        description: Price of one unit of the item.
+
+      - name: line_total
+        description: Total price for the item based on quantity.
+
+      - name: created_at
+        description: Timestamp when the order item record was created.
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.
+

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_support_refunds_disputes
+    description: >
+      Cleaned and standardized customer support tickets,
+      refunds, and dispute records sourced from spreadsheets.
+
+    columns:
+      - name: ticket_id
+        description: Unique identifier for each support ticket.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: Identifier of the order associated with the support ticket.
+        data_tests:
+          - not_null
+
+      - name: reason
+        description: Reason for the customer support request or dispute.
+        data_tests:
+          - not_null
+
+      - name: refund_amount
+        description: Monetary amount refunded to the customer.
+
+      - name: status
+        description: Current status of the support ticket.
+        data_tests:
+          - not_null
+
+      - name: created_at
+        description: Timestamp when the support ticket was created.
+        data_tests:
+          - not_null
+
+      - name: load_time
+        description: Timestamp when the record was loaded into Snowflake.

@@ -1,0 +1,84 @@
+models:
+  - name: fct_marketing_performance
+    description: >
+      Order-grain fact table connecting orders to promotion campaigns
+      and customer delivered-order history. Supports analysis of
+      promotion usage and repeat delivered orders.
+
+    data_tests:
+      - unique:
+          column_name: order_key
+      - unique:
+          column_name: order_id
+
+    columns:
+      - name: order_key
+        description: Surrogate key generated from order_id.
+        data_tests:
+          - not_null
+
+      - name: order_id
+        description: Source business identifier for the order.
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        description: Foreign key to dim_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+      - name: restaurant_key
+        description: Foreign key to dim_restaurants.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_key
+
+      - name: promotion_key
+        description: Foreign key to dim_promotions. Null when no promotion was attributed.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_promotions')
+                field: promotion_key
+
+      - name: date_key
+        description: Order placement date foreign key to dim_date.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: promo_code
+        description: Promotion code recorded on the order.
+
+      - name: campaign_promo_id
+        description: Business identifier for the matched promotion campaign.
+
+      - name: campaign_name
+        description: Name of the attributed marketing campaign.
+
+      - name: discount_type
+        description: Type of discount offered by the promotion.
+
+      - name: discount_value
+        description: Configured discount value for the promotion.
+
+      - name: delivered_order_number
+        description: >
+          Sequential number of the customer's delivered order.
+          Only delivered orders receive a sequence number.
+
+      - name: is_repeat_delivered_order
+        description: True when the delivered order is not the customer's first delivered order.
+
+      - name: used_promotion
+        description: Indicates whether a promotion was attributed to the order.

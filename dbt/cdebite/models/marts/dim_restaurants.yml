@@ -1,0 +1,49 @@
+models:
+  - name: dim_restaurants
+    description: >
+      Restaurant dimension containing restaurant identity,
+      cuisine, location, preparation time, and activity status.
+      One row per restaurant.
+
+    columns:
+      - name: restaurant_key
+        description: Warehouse-generated surrogate key for each restaurant.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: restaurant_id
+        description: Original restaurant identifier from the source system.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: restaurant_name
+        description: Restaurant name.
+
+      - name: cuisine_type
+        description: Cuisine category offered by the restaurant.
+
+      - name: city
+        description: City where the restaurant operates.
+
+      - name: street_address
+        description: Restaurant street address.
+
+      - name: latitude
+        description: Restaurant latitude.
+
+      - name: longitude
+        description: Restaurant longitude.
+
+      - name: avg_prep_time_mins
+        description: Average food preparation time in minutes.
+
+      - name: is_active
+        description: Indicates whether the restaurant is active.
+
+      - name: created_at
+        description: Timestamp when the restaurant record was created.
+
+      - name: updated_at
+        description: Latest source update timestamp for the restaurant record.

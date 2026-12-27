@@ -1,0 +1,40 @@
+models:
+  - name: dim_customers
+    description: >
+      Customer dimension containing customer profile,
+      location, signup, and account status information.
+      One row per customer.
+
+    columns:
+      - name: customer_key
+        description: Warehouse-generated surrogate key for each customer.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: Original customer identifier from the source system.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_name
+        description: Customer full name.
+
+      - name: email
+        description: Customer email address.
+
+      - name: phone_number
+        description: Customer phone number.
+
+      - name: city
+        description: Customer city.
+
+      - name: signup_at
+        description: Timestamp when the customer registered.
+
+      - name: account_status
+        description: Current status of the customer account.
+
+      - name: updated_at
+        description: Latest source update timestamp for the customer record.

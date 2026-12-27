@@ -1,0 +1,46 @@
+models:
+  - name: dim_date
+    description: >
+      Date dimension containing one row per calendar date.
+      Used by fact tables to support daily, weekly, monthly,
+      quarterly, and yearly analysis.
+
+    columns:
+      - name: date_key
+        description: Surrogate date key in YYYYMMDD format.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_date
+        description: Full calendar date.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: day_of_month
+        description: Day number within the month.
+
+      - name: day_of_week
+        description: ISO day number, Monday = 1 and Sunday = 7.
+
+      - name: day_name
+        description: Name of the weekday.
+
+      - name: week_of_year
+        description: Week number within the year.
+
+      - name: month_number
+        description: Numeric month, from 1 to 12.
+
+      - name: month_name
+        description: Name of the month.
+
+      - name: quarter_number
+        description: Calendar quarter, from 1 to 4.
+
+      - name: year_number
+        description: Calendar year.
+
+      - name: is_weekend
+        description: True when the date falls on Saturday or Sunday.

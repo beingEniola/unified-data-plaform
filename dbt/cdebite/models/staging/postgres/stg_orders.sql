@@ -16,7 +16,6 @@ SELECT DISTINCT
     CAST(picked_up_at AS TIMESTAMP_NTZ) AS picked_up_at,
     CAST(delivered_at AS TIMESTAMP_NTZ) AS delivered_at,
     CAST(cancelled_at AS TIMESTAMP_NTZ) AS cancelled_at,
-    CAST(updated_at AS TIMESTAMP_NTZ) AS updated_at,
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
+    CAST(updated_at AS TIMESTAMP_NTZ) AS updated_at
+    
 FROM {{ source('postgres', 'orders') }}

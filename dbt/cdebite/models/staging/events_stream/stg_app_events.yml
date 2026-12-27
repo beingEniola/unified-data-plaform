@@ -1,4 +1,3 @@
-version: 2
 models:
   - name: stg_app_events
     description: >
@@ -51,6 +50,3 @@ models:
 
       - name: event_properties
         description: Semi-structured JSON properties containing additional event information.
-
-      - name: load_time
-        description: Timestamp when the record was loaded into Snowflake.

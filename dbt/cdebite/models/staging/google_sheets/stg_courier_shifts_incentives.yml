@@ -1,5 +1,3 @@
-version: 2
-
 models:
   - name: stg_courier_shifts_incentives
     description: >
@@ -39,6 +37,3 @@ models:
 
       - name: peak_bonus_per_order
         description: Additional bonus paid per order during peak periods.
-
-      - name: load_time
-        description: Timestamp when the record was loaded into Snowflake.

@@ -12,8 +12,6 @@ SELECT DISTINCT
     CAST(start_date AS DATE) AS start_date,
     CAST(end_date AS DATE) AS end_date,
 
-    INITCAP(TRIM(target_city)) AS target_city,
+    INITCAP(TRIM(target_city)) AS target_city
 
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
-FROM {{ source('spreadsheets', 'marketing_campaigns_promos') }}
+FROM {{ source('google_sheets', 'marketing_campaigns_promos') }}

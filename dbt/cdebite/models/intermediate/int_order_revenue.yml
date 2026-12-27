@@ -1,0 +1,40 @@
+models:
+  - name: int_order_revenue
+    description: >
+      Calculates order-level financial components, including
+      gross order value, discounts, calculated net order value,
+      and reconciliation differences.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: subtotal_amount
+        description: Total value of food items before delivery fees and discounts.
+
+      - name: delivery_fee
+        description: Delivery fee associated with the order.
+
+      - name: discount_amount
+        description: Discount applied to the order.
+
+      - name: total_amount
+        description: Final order amount recorded in the source system.
+
+      - name: gross_order_value
+        description: Subtotal plus delivery fee before discounts.
+
+      - name: calculated_net_order_value
+        description: Gross order value minus discounts.
+
+      - name: order_value_difference
+        description: Difference between source total amount and calculated net order value.
+
+      - name: placed_at
+        description: Timestamp when the order was placed.
+
+      - name: order_status
+        description: Current recorded status of the order.

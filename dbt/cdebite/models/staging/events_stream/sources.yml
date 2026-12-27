@@ -1,12 +1,12 @@
-
 sources:
   - name: events_stream
-    database: cdebite_database 
-    schema: bronze_schema  
+    database: CDEBITE_DATABASE 
+    schema: BRONZE_SCHEMA  
 
     tables:
       - name: app_events
-        Description:
+        description: Raw app events capturing user sessions, checkout activities, and order placement events.
 
       - name: driver_gps_pings
-        Description: 
+        description: Raw GPS telemetry data capturing courier locations, movement,
+          delivery status, speed, heading, and device battery levels.

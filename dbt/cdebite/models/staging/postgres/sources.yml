@@ -1,30 +1,26 @@
 
 sources:
-  - name: posgres
-    database: cdebite_database 
-    schema: bronze_schema
+  - name: postgres
+    database: CDEBITE_DATABASE 
+    schema: BRONZE_SCHEMA
 
     tables:
       - name: users
-        Description:
+        description: User data ingested from PostgreSQL.
 
       - name: restaurants
-        Description: 
+        description: Restaurant data ingested from PostgreSQL.
 
       - name: orders
-        Description:
+        description: Order transaction data ingested from PostgreSQL.
 
       - name: couriers
-        Description:
-
-      - name: orders
-        Description:
+        description: Courier data ingested from PostgreSQL.
 
       - name: order_items
-        Description:
+        description: Order item data ingested from PostgreSQL
 
       - name: payments
-        Description:
+        description: Payment transaction data ingested from PostgreSQL
 
-      
 

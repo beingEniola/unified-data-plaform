@@ -1,0 +1,38 @@
+models:
+  - name: int_order_gps_metrics
+    description: >
+      Aggregates courier GPS observations at the order and courier
+      level. Provides GPS ping counts, observed speed, location
+      accuracy, and battery metrics.
+
+    columns:
+      - name: order_id
+        description: Order associated with the GPS observations.
+        data_tests:
+          - not_null
+
+      - name: courier_id
+        description: Courier associated with the GPS observations.
+        data_tests:
+          - not_null
+
+      - name: gps_ping_count
+        description: Number of GPS observations recorded for the order and courier.
+
+      - name: first_gps_ping_at
+        description: Timestamp of the first recorded GPS observation.
+
+      - name: last_gps_ping_at
+        description: Timestamp of the latest recorded GPS observation.
+
+      - name: average_speed_kmh
+        description: Average recorded courier speed in kilometers per hour.
+
+      - name: maximum_speed_kmh
+        description: Maximum recorded courier speed in kilometers per hour.
+
+      - name: average_gps_accuracy_m
+        description: Average GPS accuracy measurement in meters.
+
+      - name: average_battery_pct
+        description: Average recorded courier device battery percentage.

@@ -1,0 +1,42 @@
+models:
+  - name: int_customer_order_history
+    description: >
+      Creates customer-level order history with order sequence,
+      previous order timestamp, cumulative order count,
+      and repeat-order indicators.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each customer order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: Customer associated with the order.
+        data_tests:
+          - not_null
+
+      - name: placed_at
+        description: Timestamp when the order was placed.
+
+      - name: order_status
+        description: Current status of the order.
+
+      - name: total_amount
+        description: Total order amount recorded in the source system.
+
+      - name: customer_order_number
+        description: Sequential order number for the customer.
+
+      - name: previous_order_at
+        description: Timestamp of the customer's previous order.
+
+      - name: cumulative_order_count
+        description: Cumulative number of orders placed by the customer.
+
+      - name: days_since_previous_order
+        description: Number of days since the customer's previous order.
+
+      - name: is_repeat_order
+        description: Indicator showing whether the order is a repeat customer order.

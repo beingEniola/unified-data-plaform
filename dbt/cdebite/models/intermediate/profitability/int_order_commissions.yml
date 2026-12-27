@@ -1,0 +1,37 @@
+models:
+  - name: int_order_commissions
+    description: >
+      Matches each order to the restaurant commission contract
+      effective on the order date and calculates the commission
+      amount earned by the platform.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: restaurant_id
+        description: Restaurant associated with the order.
+
+      - name: contract_id
+        description: Commission contract applicable to the order.
+
+      - name: subtotal_amount
+        description: Order subtotal used as the commission calculation base.
+
+      - name: commission_pct
+        description: Commission percentage from the applicable restaurant contract.
+
+      - name: restaurant_commission_amount
+        description: Commission amount calculated from the order subtotal and applicable commission percentage.
+
+      - name: placed_at
+        description: Timestamp when the order was placed.
+
+      - name: effective_from
+        description: Start date of the applicable commission contract.
+
+      - name: effective_to
+        description: End date of the applicable commission contract.

@@ -1,0 +1,27 @@
+models:
+  - name: int_order_demand_patterns
+    description: >
+      Aggregates order demand by city, restaurant cuisine type,
+      and order hour. Provides hourly order, delivery, and
+      cancellation volumes.
+
+    columns:
+      - name: city
+        description: City where the restaurant operates.
+
+      - name: cuisine_type
+        description: Cuisine category associated with the restaurant.
+
+      - name: order_hour
+        description: Hourly time bucket representing when orders were placed.
+        data_tests:
+          - not_null
+
+      - name: total_orders
+        description: Total number of orders placed during the hourly period.
+
+      - name: delivered_orders
+        description: Number of delivered orders during the hourly period.
+
+      - name: cancelled_orders
+        description: Number of cancelled orders during the hourly period.

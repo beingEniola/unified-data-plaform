@@ -1,0 +1,34 @@
+models:
+  - name: int_promo_performance
+    description: >
+      Aggregates marketing promotion usage and performance,
+      including order volume, unique customers, total discounts,
+      total order subtotals, and average discount amounts.
+
+    columns:
+      - name: campaign_promo_id
+        description: Unique identifier for the marketing promotion.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: campaign_name
+        description: Name of the marketing campaign.
+
+      - name: promo_code
+        description: Promotion code associated with the campaign.
+
+      - name: total_orders_using_promo
+        description: Total number of orders attributed to the promotion.
+
+      - name: unique_customers_using_promo
+        description: Number of distinct customers who used the promotion.
+
+      - name: total_discount_amount
+        description: Total discount amount recorded for orders using the promotion.
+
+      - name: total_order_subtotal
+        description: Combined order subtotal for orders attributed to the promotion.
+
+      - name: average_discount_amount
+        description: Average discount amount per attributed order.

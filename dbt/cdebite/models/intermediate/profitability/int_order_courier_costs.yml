@@ -1,0 +1,28 @@
+models:
+  - name: int_order_courier_costs
+    description: >
+      Estimates courier costs at the order level by allocating
+      scheduled shift base labor costs across completed orders
+      and adding applicable peak bonuses.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for the order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: shift_id
+        description: Courier shift associated with the order.
+
+      - name: courier_id
+        description: Courier assigned to the order.
+
+      - name: allocated_base_cost
+        description: Estimated share of the courier shift's base labor cost allocated to the order.
+
+      - name: peak_bonus_cost
+        description: Peak bonus amount allocated to the order.
+
+      - name: estimated_courier_cost
+        description: Estimated total courier cost including allocated base cost and peak bonus.

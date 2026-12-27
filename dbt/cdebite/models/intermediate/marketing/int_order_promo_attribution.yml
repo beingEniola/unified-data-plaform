@@ -1,0 +1,43 @@
+models:
+  - name: int_order_promo_attribution
+    description: >
+      Matches orders with eligible marketing promotions using
+      promotion codes, order dates, restaurant city, and minimum
+      order subtotal requirements.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: Customer who placed the order.
+
+      - name: restaurant_id
+        description: Restaurant associated with the order.
+
+      - name: promo_code
+        description: Promotion code applied to the order.
+
+      - name: placed_at
+        description: Timestamp when the order was placed.
+
+      - name: subtotal_amount
+        description: Order subtotal before discounts and delivery fees.
+
+      - name: discount_amount
+        description: Discount amount recorded for the order.
+
+      - name: campaign_promo_id
+        description: Identifier of the matched marketing promotion.
+
+      - name: campaign_name
+        description: Name of the marketing campaign.
+
+      - name: discount_type
+        description: Type of discount offered by the promotion.
+
+      - name: discount_value
+        description: Discount value defined in the marketing promotion record.

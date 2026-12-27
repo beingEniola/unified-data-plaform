@@ -1,0 +1,30 @@
+models:
+  - name: int_customer_funnel
+    description: >
+      Aggregates application events at the session and customer
+      level. Provides event counts, event type counts, session
+      timestamps, and counts of events associated with orders.
+
+    columns:
+      - name: session_id
+        description: Application session identifier.
+        data_tests:
+          - not_null
+
+      - name: user_id
+        description: Customer associated with the application session.
+
+      - name: total_events
+        description: Total number of events recorded during the session.
+
+      - name: distinct_event_types
+        description: Number of distinct event names recorded during the session.
+
+      - name: first_event_at
+        description: Timestamp of the first event recorded in the session.
+
+      - name: last_event_at
+        description: Timestamp of the latest event recorded in the session.
+
+      - name: events_with_order_id
+        description: Number of events associated with an order identifier.

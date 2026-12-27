@@ -1,0 +1,22 @@
+models:
+  - name: int_order_refunds
+    description: >
+      Aggregates support refund records to the order level.
+      Summarizes refund ticket counts, total recorded refund
+      amounts, and the latest refund timestamp.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for the order associated with the refund.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: refund_ticket_count
+        description: Number of support refund tickets associated with the order.
+
+      - name: total_refund_amount
+        description: Total refund amount recorded across the order's support tickets.
+
+      - name: latest_refund_at
+        description: Timestamp of the latest refund ticket.

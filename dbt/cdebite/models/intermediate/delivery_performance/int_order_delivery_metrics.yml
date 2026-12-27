@@ -1,0 +1,58 @@
+models:
+  - name: int_order_delivery_metrics
+    description: >
+      Calculates order delivery lifecycle durations, including
+      preparation time, courier transit time, total delivery time,
+      and delivery or cancellation indicators.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: Customer who placed the order.
+
+      - name: restaurant_id
+        description: Restaurant responsible for preparing the order.
+
+      - name: courier_id
+        description: Courier assigned to the order.
+
+      - name: order_status
+        description: Current status of the order.
+
+      - name: placed_at
+        description: Timestamp when the order was placed.
+
+      - name: preparing_at
+        description: Timestamp when restaurant preparation started.
+
+      - name: picked_up_at
+        description: Timestamp when the courier picked up the order.
+
+      - name: delivered_at
+        description: Timestamp when the order was delivered.
+
+      - name: cancelled_at
+        description: Timestamp when the order was cancelled.
+
+      - name: order_to_preparing_mins
+        description: Minutes between order placement and preparation start.
+
+      - name: preparation_duration_mins
+        description: Minutes between preparation start and courier pickup.
+
+      - name: courier_transit_mins
+        description: Minutes between courier pickup and delivery.
+
+      - name: total_delivery_mins
+        description: Total minutes between order placement and delivery.
+
+      - name: is_delivered
+        description: Indicator showing whether the order was delivered.
+
+      - name: is_cancelled
+        description: Indicator showing whether the order was cancelled.

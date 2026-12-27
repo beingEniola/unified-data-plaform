@@ -1,0 +1,33 @@
+models:
+  - name: int_courier_shift_coverage
+    description: >
+      Summarizes scheduled courier shifts, scheduled working hours,
+      and completed orders associated with each shift.
+
+    columns:
+      - name: shift_id
+        description: Unique identifier for each courier shift.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: courier_id
+        description: Courier assigned to the shift.
+
+      - name: city
+        description: City where the courier shift was scheduled.
+
+      - name: vehicle_type
+        description: Vehicle type used by the courier.
+
+      - name: shift_start_ts
+        description: Scheduled shift start timestamp.
+
+      - name: shift_end_ts
+        description: Scheduled shift end timestamp.
+
+      - name: scheduled_shift_hours
+        description: Total scheduled hours for the shift.
+
+      - name: completed_orders
+        description: Number of completed orders associated with the shift.

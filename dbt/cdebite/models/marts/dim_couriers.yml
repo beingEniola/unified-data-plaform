@@ -1,0 +1,34 @@
+models:
+  - name: dim_couriers
+    description: >
+      Courier dimension containing courier profile,
+      location, and vehicle information.
+      One row per courier.
+
+    columns:
+      - name: courier_key
+        description: Warehouse-generated surrogate key for each courier.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: courier_id
+        description: Original courier identifier from the source system.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: full_name
+        description: Courier full name.
+
+      - name: phone_number
+        description: Courier phone number.
+
+      - name: city
+        description: Courier operating city.
+
+      - name: vehicle_type
+        description: Type of vehicle used by the courier.
+
+      - name: created_at
+        description: Timestamp when the courier record was created.

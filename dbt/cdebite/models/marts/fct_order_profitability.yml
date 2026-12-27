@@ -1,0 +1,96 @@
+models:
+  - name: fct_order_profitability
+    description: >
+      Order-grain fact table measuring estimated platform contribution
+      after restaurant commission, platform-funded discounts, estimated
+      courier costs, and refunds. This is a preliminary operational
+      contribution measure, not accounting profit.
+
+    data_tests:
+      - unique:
+          column_name: order_key
+      - unique:
+          column_name: order_id
+
+    columns:
+      - name: order_key
+        description: Surrogate key generated from order_id.
+        data_tests:
+          - not_null
+
+      - name: order_id
+        description: Source business identifier for the order.
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        description: Foreign key to dim_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+      - name: restaurant_key
+        description: Foreign key to dim_restaurants.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_key
+
+      - name: courier_key
+        description: Foreign key to dim_couriers. May be null if no courier was assigned.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_couriers')
+                field: courier_key
+
+      - name: date_key
+        description: Order placement date foreign key to dim_date.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: subtotal_amount
+        description: Order subtotal before delivery fee and discount.
+
+      - name: delivery_fee
+        description: Delivery fee charged to the customer.
+
+      - name: discount_amount
+        description: Platform-funded promotion discount.
+
+      - name: total_amount
+        description: Total amount recorded on the source order.
+
+      - name: successful_payment_amount
+        description: Total amount recorded across successful payment attempts.
+
+      - name: failed_attempt_amount
+        description: Amount attempted in failed payment attempts; not actual financial loss.
+
+      - name: commission_amount
+        description: Restaurant commission calculated from the applicable contract.
+
+      - name: refund_amount
+        description: Refund amount aggregated for the order.
+
+      - name: estimated_courier_cost
+        description: Estimated courier cost allocated to the order.
+
+      - name: estimated_platform_contribution
+        description: >
+          Preliminary contribution estimate calculated from commission
+          and delivery fee, less platform discount, estimated courier
+          cost, and refund amount.
+
+      - name: missing_commission_contract
+        description: Indicates whether no applicable commission contract was matched.
+        

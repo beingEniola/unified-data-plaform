@@ -1,0 +1,87 @@
+models:
+  - name: fct_delivery_performance
+    description: >
+      Order-grain fact table containing preparation, courier transit,
+      delivery duration, delivery status, and aggregated GPS metrics.
+
+    data_tests:
+      - unique:
+          column_name: order_key
+      - unique:
+          column_name: order_id
+
+    columns:
+      - name: order_key
+        description: Surrogate key generated from order_id.
+        data_tests:
+          - not_null
+
+      - name: order_id
+        description: Source business identifier for the order.
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        description: Foreign key to dim_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+      - name: restaurant_key
+        description: Foreign key to dim_restaurants.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_key
+
+      - name: courier_key
+        description: Foreign key to dim_couriers. May be null if no courier was assigned.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_couriers')
+                field: courier_key
+
+      - name: date_key
+        description: Order placement date foreign key to dim_date.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: preparation_duration_mins
+        description: Time spent preparing the order.
+
+      - name: courier_transit_mins
+        description: Time spent by the courier in transit.
+
+      - name: total_delivery_mins
+        description: Total delivery duration in minutes.
+
+      - name: is_delivered
+        description: Indicates whether the order was delivered.
+
+      - name: is_cancelled
+        description: Indicates whether the order was cancelled.
+
+      - name: gps_ping_count
+        description: Number of GPS pings recorded for the order.
+
+      - name: avg_courier_speed_kmh
+        description: Average recorded courier speed in kilometres per hour.
+
+      - name: max_courier_speed_kmh
+        description: Maximum recorded courier speed in kilometres per hour.
+
+      - name: avg_gps_accuracy_m
+        description: Average GPS accuracy measurement in metres.
+
+      - name: avg_courier_battery_pct
+        description: Average courier device battery percentage recorded in GPS pings.

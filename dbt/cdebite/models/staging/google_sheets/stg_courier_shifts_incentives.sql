@@ -8,8 +8,6 @@ SELECT DISTINCT
     CAST(shift_end_ts AS TIMESTAMP_NTZ) AS shift_end_ts,
 
     CAST(base_hourly_rate AS NUMBER(12,2)) AS base_hourly_rate,
-    CAST(peak_bonus_per_order AS NUMBER(12,2)) AS peak_bonus_per_order,
+    CAST(peak_bonus_per_order AS NUMBER(12,2)) AS peak_bonus_per_order
 
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
-FROM {{ source('spreadsheets', 'courier_shifts_incentives') }}
+FROM {{ source('google_sheets', 'courier_shifts_incentives') }}

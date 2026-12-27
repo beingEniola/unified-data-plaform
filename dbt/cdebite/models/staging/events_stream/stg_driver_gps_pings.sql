@@ -1,4 +1,4 @@
-SELECT DISTINCT
+SELECT
     TRIM(ping_id) AS ping_id,
     TRIM(courier_id) AS courier_id,
     TRIM(order_id) AS order_id,
@@ -13,8 +13,10 @@ SELECT DISTINCT
     CAST(accuracy_m AS FLOAT) AS accuracy_m,
 
     LOWER(TRIM(courier_status)) AS courier_status,
-    CAST(battery_pct AS FLOAT) AS battery_pct,
+    CAST(battery_pct AS FLOAT) AS battery_pct
 
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
-FROM {{ source('events', 'driver_gps_pings') }}
+FROM {{ source('events_stream', 'driver_gps_pings') }}
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY TRIM(ping_id)
+    ORDER BY CAST(received_at AS TIMESTAMP_NTZ) DESC, CAST(ping_timestamp AS TIMESTAMP_NTZ) DESC
+) = 1

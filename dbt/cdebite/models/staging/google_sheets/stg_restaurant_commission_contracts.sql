@@ -7,8 +7,6 @@ SELECT DISTINCT
     CAST(onboarding_fee AS NUMBER(12,2)) AS onboarding_fee,
 
     CAST(effective_from AS DATE) AS effective_from,
-    CAST(effective_to AS DATE) AS effective_to,
+    CAST(effective_to AS DATE) AS effective_to
 
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
-FROM {{ source('spreadsheets', 'restaurant_commission_contracts') }}
+FROM {{ source('google_sheets', 'restaurant_commission_contracts') }}

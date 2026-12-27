@@ -1,18 +1,18 @@
-
 sources:
   - name: google_sheets
-    database: cdebite_database 
-    schema: bronze_schema  
+    database: CDEBITE_DATABASE
+    schema: BRONZE_SCHEMA
 
     tables:
       - name: courier_shifts_incentives
-        Description:
+        description: Raw courier shift schedules, vehicle types, hourly pay rates,
+          and peak-period delivery incentives.
 
       - name: marketing_campaigns_promos
-        Description: 
+        description: Raw marketing campaign and promotional offer data ingested from Google Sheets.
 
       - name: restaurant_commission_contracts
-        Description:
+        description: Raw restaurant commission contract and onboarding fee data ingested from Google Sheets.
 
       - name: support_refunds_disputes
-        Description:
+        description: Raw customer support refund and dispute data ingested from Google Sheets.

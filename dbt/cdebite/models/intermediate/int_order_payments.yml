@@ -1,0 +1,40 @@
+models:
+  - name: int_order_payments
+    description: >
+      Aggregates payment attempts into one record per order.
+      Separates successful payment amounts from failed payment
+      attempt amounts and summarizes payment activity.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_payment_attempts
+        description: Total number of payment attempts for the order.
+
+      - name: successful_payment_attempts
+        description: Number of successful payment attempts.
+
+      - name: failed_payment_attempts
+        description: Number of failed payment attempts.
+
+      - name: successful_payment_amount
+        description: Total amount recorded across successful payment attempts.
+
+      - name: failed_attempt_amount
+        description: Total attempted amount across failed payment attempts. This is not an actual financial loss.
+
+      - name: last_successful_payment_at
+        description: Timestamp of the latest successful payment attempt.
+
+      - name: last_payment_attempt_at
+        description: Timestamp of the latest payment attempt.
+
+      - name: currency_count
+        description: Number of distinct currencies recorded for the order.
+
+      - name: payment_currency
+        description: Currency value returned for the order. Only reliable when currency_count equals one.

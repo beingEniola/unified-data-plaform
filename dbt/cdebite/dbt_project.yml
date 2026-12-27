@@ -36,8 +36,8 @@ models:
       +materialized: view
       +schema: silver_schema
     intermediate:
-      +materialized: view
+      +materialized: table
       +schema: intermediate_schema
     marts:
-      +materialized: view
+      +materialized: table
       +schema: gold_schema

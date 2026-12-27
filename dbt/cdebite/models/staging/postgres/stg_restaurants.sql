@@ -9,7 +9,5 @@ SELECT DISTINCT
     CAST(avg_prep_time_mins AS INTEGER) AS avg_prep_time_mins,
     CAST(is_active AS BOOLEAN) AS is_active,
     CAST(created_at AS TIMESTAMP_NTZ) AS created_at,
-    CAST(updated_at AS TIMESTAMP_NTZ) AS updated_at,
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
+    CAST(updated_at AS TIMESTAMP_NTZ) AS updated_at
 FROM {{ source('postgres', 'restaurants') }}

@@ -6,7 +6,5 @@ SELECT DISTINCT
     CAST(quantity AS INTEGER) AS quantity,
     CAST(unit_price AS NUMBER(12,2)) AS unit_price,
     CAST(line_total AS NUMBER(12,2)) AS line_total,
-    CAST(created_at AS TIMESTAMP_NTZ) AS created_at,
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
+    CAST(created_at AS TIMESTAMP_NTZ) AS created_at
 FROM {{ source('postgres', 'order_items') }}

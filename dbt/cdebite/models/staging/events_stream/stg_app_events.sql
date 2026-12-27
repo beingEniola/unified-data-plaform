@@ -14,8 +14,6 @@ SELECT DISTINCT
     TRIM(app_version) AS app_version,
     INITCAP(TRIM(city)) AS city,
 
-    event_properties,
+    event_properties
 
-    CAST(load_time AS TIMESTAMP_NTZ) AS load_time
-
-FROM {{ source('events', 'app_events') }}
+FROM {{ source('events_stream', 'app_events') }}

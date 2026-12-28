@@ -55,7 +55,6 @@ The platform combines cloud infrastructure, orchestration, transformation, conta
 
 | Technology Concept | Tool Used | Application in the Project | Reason |
 |---|---|---|---|
-
 | Infrastructure as Code | Terraform | For Provisioning and managing AWS resources and Snowflake infrastructure. | Enables repeatable, version-controlled, and consistent infrastructure deployment. |
 | Cloud Storage | AWS S3 | Stores raw source extracts and Parquet files. | It provides scalable and cost-effective object storage. |
 | Orchestration | Apache Airflow | It coordinates extraction and ingestion workflows. | Supports scheduling, task dependencies, retries, and workflow monitoring. |
@@ -70,7 +69,7 @@ The platform combines cloud infrastructure, orchestration, transformation, conta
 
 The following illustrates the repository organization. 
 
-text
+```text
 unified-data-platform/
 │
 ├── .github/
@@ -123,6 +122,7 @@ unified-data-platform/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 ---
 
 ## 6. Project Workflow
@@ -245,7 +245,7 @@ Although the core pipeline components have been developed, a few challenges rema
 | Cloud Provisioning with Terraform | Implemented |
 | dbt Transformations | Implemented |
 | Airflow DAG orchestration | Under investigation |
-| GitHub Actions CI/CD | Configured, but workflow errors remain |
+| CI/CD | Configured, but workflow errors remain |
 
 ---
 
